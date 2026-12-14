@@ -48,6 +48,7 @@
         <div>
           <p>I'm a mechanical engineering student at the University of Connecticut, minoring in aerospace engineering, with my B.S. expected in May 2029. I specialize in composite structures: designing carbon fiber parts, analyzing them in ANSYS, and testing them to see whether the simulation holds up.</p>
           <p>On the UConn Formula SAE team, I designed a carbon fiber anti-intrusion plate and validated its simulation against punch-shear tests. Simulating the 3-point bend test then showed the design wouldn't meet the rule, so it's on hold. To speed up that kind of work, I came up with COLA, a workflow built with AI tools that automates composite layup studies in ANSYS Workbench and ACP, and I check its predictions against physical tests such as punch-shear samples.</p>
+          <p>Outside composites, I use AI agents to build the tools I want. Cobalt, a voice assistant that runs entirely on my PC, came out of that, and so did the scripted SOLIDWORKS model for a prepreg cure oven the team may build.</p>
           <p>My focus is research and development: taking an idea that hasn't been proven yet, testing it, and turning it into something a team can build and trust. I look for that in every project, whether it's a new material, a new manufacturing process or a new way of using AI tools in engineering work. My goal is a career in R&amp;D, where I can keep prototyping, testing and improving new designs.</p>
         </div>
       </div>
@@ -82,6 +83,34 @@
             <p>An automated ANSYS Workbench and ACP workflow that sets up, solves and ranks composite layups against the FSAE rules. I conceived it, defined what it checks, and calibrated its material models against our Instron tests, taking model error from 250% to under 1%. AI agents wrote the Python under my direction. Accurate predictions save scarce Instron time and outsourced tests.</p>
             <p class="tools">Python, ANSYS Workbench, ANSYS ACP, agentic AI workflows</p>
             <p><a class="more" href="projects/cola.html">Read the full project</a></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <figure class="project-figure">
+            <img src="assets/img/cobalt/states-strip.jpg" alt="The Bossman voice assistant avatar in its idle, listening, thinking and speaking states" width="928" height="232" loading="lazy">
+          </figure>
+          <div>
+            <h3><a href="projects/cobalt.html">Cobalt: a local desktop voice assistant</a></h3>
+            <p class="context">Personal project, December 2026–present</p>
+            <p class="stat"><b>0.5–1 s</b> <span>to answer a question about what's on screen, down from 8–18 s</span></p>
+            <p>A Jarvis-style assistant that runs entirely on my PC. Hold a hotkey, speak, and it arranges windows, controls music, reads my calendar and email, watches long simulations and answers in my own cloned voice. I designed its behavior and safety rules and directed Claude Code, which wrote the code.</p>
+            <p class="tools">Python, faster-whisper, Ollama, F5-TTS, agentic AI workflows</p>
+            <p><a class="more" href="projects/cobalt.html">Read the full project</a></p>
+          </div>
+        </article>
+
+        <article class="project">
+          <figure class="project-figure">
+            <img src="assets/img/oven/card.jpg" alt="Render of the DIY prepreg oven's frame and interior" width="800" height="600" loading="lazy">
+          </figure>
+          <div>
+            <h3><a href="projects/prepreg-oven.html">DIY prepreg cure oven</a></h3>
+            <p class="context">UConn Formula SAE, December 2026 · early development</p>
+            <p class="stat"><b>~50%</b> <span>lower estimated cost than the steel design in the original brief</span></p>
+            <p>A wood-framed, mineral-wool-insulated oven for curing prepreg carbon fiber, sized to be built in the team's shop. The full SOLIDWORKS model, a 38-drawing package and a parts list are done; the team is deciding whether to build it.</p>
+            <p class="tools">SOLIDWORKS, Python CAD automation</p>
+            <p><a class="more" href="projects/prepreg-oven.html">Read the full project</a></p>
           </div>
         </article>
 
@@ -122,7 +151,7 @@
           <div><dt>CAD</dt><dd>SOLIDWORKS, Onshape</dd></div>
           <div><dt>Simulation</dt><dd>ANSYS ACP, Mechanical, SpaceClaim, Workbench</dd></div>
           <div><dt>Testing and validation</dt><dd>Instron mechanical testing (FSAE perimeter shear), correlating FEA with test data, FSAE rules and SES compliance, precision measurement</dd></div>
-          <div><dt>Automation</dt><dd>Agentic AI workflows, Python-driven ANSYS automation</dd></div>
+          <div><dt>Automation</dt><dd>Agentic AI workflows (Claude, Claude Code, Gemini), Python-driven ANSYS and SOLIDWORKS automation, local AI models (Whisper, Ollama)</dd></div>
           <div><dt>Fabrication</dt><dd>FDM and SLA printing, Bambu Studio, PrusaSlicer, hand and power tools, shop safety</dd></div>
           <div><dt>Research and planning</dt><dd>Experimental design, survey methods, data analysis, project management</dd></div>
         </dl>

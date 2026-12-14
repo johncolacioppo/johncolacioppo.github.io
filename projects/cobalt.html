@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cobalt: a local desktop voice assistant — John Colacioppo</title>
+  <meta name="description" content="Cobalt (Bossman), a Jarvis-style voice assistant that runs entirely on my own PC: local speech recognition, a local tool-calling language model and my own cloned voice. Built with Claude Code under my direction.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../">John Colacioppo</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../#projects">Projects</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="case-head">
+      <a class="back" href="../#projects">All projects</a>
+      <h1>Cobalt</h1>
+      <p class="lede">A desktop voice assistant that runs on my own PC</p>
+      <p class="timeframe">Personal project, December 2026–present</p>
+      <p class="outcome">Hold Alt+Space, say what you want, and "Bossman" does it: arranges windows, controls music and volume, reads my calendar and email, watches long simulations, checks my 3D printer, and answers in my own cloned voice. Speech recognition, the language model and the voice all run locally on my GPU.</p>
+      <ul class="key-results">
+        <li><b>0.5–1 s</b><span>to answer a question about what's on screen, down from 8–18 s</span></li>
+        <li><b>22</b><span>tool modules the local model can call, from window layouts to printer status</span></li>
+        <li><b>232</b><span>mass emails moved out of my inbox on the first pass, none deleted</span></li>
+      </ul>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Personal software project</dd></div>
+        <div><dt>Built with</dt><dd>Claude Code, under my direction</dd></div>
+        <div><dt>Status</dt><dd>Working and in active development; not public</dd></div>
+        <div><dt>Tools</dt><dd>Python, faster-whisper, Ollama, F5-TTS, Google and Outlook APIs</dd></div>
+      </dl>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#objective">Objective and constraints</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </div>
+
+    <div class="case-body">
+      <figure class="shot shot-wide">
+        <img src="../assets/img/cobalt/states-strip.jpg" alt="The Bossman avatar in four states: idle, listening, thinking and speaking" width="928" height="232">
+        <figcaption>Bossman's avatar sits in a small always-on-top bubble and changes with what he's doing: idle, listening, thinking and speaking.</figcaption>
+      </figure>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>Cobalt is a Jarvis-style assistant for my desktop. I wanted to control my PC by voice while I'm deep in CAD or an ANSYS run, without sending my voice, screen or email to a cloud service. Everything that hears, thinks and speaks runs on my own RTX 5080. Only web searches and Google Calendar and Gmail calls leave the machine.</p>
+        <p>Claude Code wrote the code. I designed the assistant: what it should do, how it should behave, the safety rules it can't break, and the fixes it needed every time it got something wrong in real use.</p>
+      </section>
+
+      <section id="objective">
+        <h2>Objective and constraints</h2>
+        <p>Turn a spoken request into the right action in about the time it takes to say it, using only hardware I already own.</p>
+        <div class="table-scroll">
+          <table class="data">
+            <thead><tr><th scope="col">Constraint</th><th scope="col">Limit</th></tr></thead>
+            <tbody>
+              <tr><td>Privacy</td><td>Speech recognition, the language model, screen reading and the voice all run locally</td></tr>
+              <tr><td>Hardware</td><td>One 16 GB GPU, shared with games and simulations, so the AI models must get out of the way when something else needs it</td></tr>
+              <tr><td>Safety</td><td>Never send, trash or delete email, never delete calendar events or files, and only run scripts I've added myself</td></tr>
+              <tr><td>Interruptions</td><td>Commands should run quietly; only questions get a spoken answer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="role">
+        <h2>My role</h2>
+        <div class="role-split">
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Came up with the assistant and decided what it should handle.</li>
+              <li>Set the safety rules and the behavior: quiet commands, spoken answers, ask instead of guess.</li>
+              <li>Recorded the voice samples for my cloned voice, from my own <em>MyVoice</em> text-to-speech project.</li>
+              <li>Filmed the green-screen clips for the avatar's working and error animations.</li>
+              <li>Used it, found where it failed, and directed each fix.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What the AI did</h3>
+            <ul>
+              <li>Claude Code wrote and debugged the Python from my requests and bug reports.</li>
+              <li>Gemini generated the avatar's poses.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="process">
+        <h2>Process and technical details</h2>
+
+        <h3>How a request runs</h3>
+        <ol>
+          <li><strong>Listen.</strong> Holding Alt+Space records the microphone from any window, including admin windows. The moment the key goes down, Cobalt also grabs the active window and the mouse position, in case the question is about the screen.</li>
+          <li><strong>Transcribe.</strong> faster-whisper (large-v3-turbo) turns speech into text on the GPU, with my own vocabulary added so names like UConn and FSAE come through right.</li>
+          <li><strong>Decide.</strong> A local language model (qwen3, 8B, through Ollama) picks one of 22 tool modules and fills in its arguments: apps and window layouts, Spotify and per-app volume, timers, files, Outlook, Google Calendar and Gmail, the 3D printer, the screen, and my FSAE project notes.</li>
+          <li><strong>Act.</strong> The tool runs. A command finishes with a check mark and no speech; a question gets answered.</li>
+          <li><strong>Speak.</strong> F5-TTS answers in my cloned voice while the avatar animates.</li>
+        </ol>
+
+        <h3>Design decisions</h3>
+        <ul>
+          <li><strong>Safety in the code, not the prompt.</strong> There is simply no code that sends or deletes email or deletes files, so no misheard request can do it.</li>
+          <li><strong>Catching made-up actions.</strong> If the model claims it did something but no tool actually ran, Cobalt catches it instead of reporting success.</li>
+          <li><strong>Game mode.</strong> When a game is running, Cobalt unloads its models from the GPU and moves speech recognition to the CPU, then reloads when the game closes.</li>
+          <li><strong>Direct tools over clicking.</strong> Window layouts, music, volume and printer status go through system and app APIs, which react in well under a second and never take over the mouse.</li>
+        </ul>
+
+        <h3>Problems found in use, and the fixes</h3>
+        <ul>
+          <li><strong>"Yukon" instead of "UConn".</strong> Speech recognition kept mishearing the school's name, so calendar requests failed. Adding my own vocabulary (UConn, FSAE, app names, my last name) and loose matching for calendar names fixed it.</li>
+          <li><strong>Slow screen questions.</strong> "What does this error mean?" took 8–18 s: wait for the key release, take a huge screenshot, load the vision model, transcribe the whole window, then run the language model again. Capturing the screen on key-down and answering in one streamed vision pass brought it to about 0.5–1 s.</li>
+          <li><strong>Texts from my phone.</strong> I can text Bossman a task. Marking those messages with a prefix made the model skip its tools; moving that note into the system prompt fixed it.</li>
+        </ul>
+      </section>
+
+      <section id="gallery" class="gallery">
+        <h2>Gallery</h2>
+        <p class="gallery-note">Select any image to see it full size. Use the arrow keys to move between images.</p>
+
+        <h3>Avatar states</h3>
+        <ul class="gallery-grid">
+          <li><figure><a class="g-item photo" href="../assets/img/cobalt/bossman.jpg"><img src="../assets/img/cobalt/thumbs/bossman.jpg" alt="Bossman, a green fuzzy character in a top hat, glasses and a black suit" loading="lazy"></a><figcaption>Bossman, the default persona.</figcaption></figure></li>
+          <li><figure><a class="g-item photo" href="../assets/img/cobalt/state-listening.jpg"><img src="../assets/img/cobalt/thumbs/state-listening.jpg" alt="Bossman listening" loading="lazy"></a><figcaption>Listening while Alt+Space is held.</figcaption></figure></li>
+          <li><figure><a class="g-item photo" href="../assets/img/cobalt/state-thinking.jpg"><img src="../assets/img/cobalt/thumbs/state-thinking.jpg" alt="Bossman thinking" loading="lazy"></a><figcaption>Thinking: the model is choosing a tool.</figcaption></figure></li>
+          <li><figure><a class="g-item photo" href="../assets/img/cobalt/state-working.jpg"><img src="../assets/img/cobalt/thumbs/state-working.jpg" alt="Bossman working" loading="lazy"></a><figcaption>Working: a tool is running.</figcaption></figure></li>
+          <li><figure><a class="g-item photo" href="../assets/img/cobalt/state-speaking.jpg"><img src="../assets/img/cobalt/thumbs/state-speaking.jpg" alt="Bossman speaking" loading="lazy"></a><figcaption>Speaking in my cloned voice.</figcaption></figure></li>
+          <li><figure><a class="g-item photo" href="../assets/img/cobalt/state-error.jpg"><img src="../assets/img/cobalt/thumbs/state-error.jpg" alt="Bossman shrugging after an error" loading="lazy"></a><figcaption>A shrug when something fails.</figcaption></figure></li>
+        </ul>
+      </section>
+
+      <section id="results">
+        <h2>Results and impact</h2>
+        <ul>
+          <li><strong>Fast where it matters:</strong> questions about the screen dropped from 8–18 s to about 0.5–1 s in testing. The first screen question after a normal command still takes about 7 s, because a 16 GB card can't hold the chat and vision models at the same time.</li>
+          <li><strong>Inbox triage:</strong> on its first pass, Bossman moved 232 mass emails out of my UConn inbox into a separate folder and deleted none. Sponsor, FSAE, housing and financial-aid mail always stays put, and one sentence puts everything back. It re-checks every 3 hours.</li>
+          <li><strong>Built fast:</strong> 38 versions over the first five days, each one driven by something that didn't work in real use.</li>
+        </ul>
+
+        <h3>What's next</h3>
+        <p>Pointing at something with the mouse and asking "what does this do?", a short rewind so I can ask about a popup that already closed, and clicking inside apps with an instant cancel when I move the mouse. Cobalt is a personal tool, and I'm not planning to release it publicly.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 John Colacioppo</p></div>
+  </footer>
+</body>
+</html>

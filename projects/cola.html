@@ -171,6 +171,13 @@
           <li><figure><a class="g-item" href="../assets/img/cola/tradeoff-bend-twill.jpg"><img src="../assets/img/cola/thumbs/tradeoff-bend-twill.jpg" alt="COLA trade-off chart for the 3-point bend coupon" loading="lazy"></a><figcaption>Trade-off chart, 3-point bend coupon.</figcaption></figure></li>
         </ul>
 
+        <h3>ECU plate</h3>
+        <ul class="gallery-grid">
+          <li><figure><a class="g-item" href="../assets/img/cola/ecu-deformation.jpg"><img src="../assets/img/cola/thumbs/ecu-deformation.jpg" alt="Deformation contour of the recommended ECU plate layup, maximum about 0.99 mm" loading="lazy"></a><figcaption>Recommended ECU plate layup: 0.99 mm maximum deflection against a 2.0 mm limit.</figcaption></figure></li>
+          <li><figure><a class="g-item" href="../assets/img/cola/ecu-tsaiwu.jpg"><img src="../assets/img/cola/thumbs/ecu-tsaiwu.jpg" alt="Tsai-Wu failure index on the ECU plate, far below failure" loading="lazy"></a><figcaption>Tsai-Wu failure index on the same layup, far below failure.</figcaption></figure></li>
+          <li><figure><a class="g-item" href="../assets/img/cola/tradeoff-ecu.jpg"><img src="../assets/img/cola/thumbs/tradeoff-ecu.jpg" alt="COLA trade-off chart for the ECU plate with spread-tow fabric" loading="lazy"></a><figcaption>Spread-tow trade-off chart: the sandwich passes at a fraction of the solid laminates' mass.</figcaption></figure></li>
+        </ul>
+
         <h3>Lab validation</h3>
         <ul class="gallery-grid">
           <li><figure><a class="g-item photo" href="../assets/img/aip/sample-in-fixture.jpg"><img src="../assets/img/aip/thumbs/sample-in-fixture.jpg" alt="Sample on the punch-shear fixture under the Instron load cell" loading="lazy"></a><figcaption>The lab test COLA is checked against: F.4.2.5 punch-shear on an Instron.</figcaption></figure></li>
@@ -201,8 +208,22 @@
           <li><strong>Impact:</strong> with a validated model, the team can predict results before spending scarce Instron time or paying for outsourced tests.</li>
         </ul>
 
+        <h3>Where COLA is used now</h3>
+        <div class="table-scroll">
+          <table class="data">
+            <thead><tr><th scope="col">Part</th><th scope="col">Layups checked</th><th scope="col">What COLA found</th></tr></thead>
+            <tbody>
+              <tr><td>Anti-intrusion plate, 3-point bend coupons (138 × 500 mm)</td><td>3 sample layups</td><td>Predicted the sandwich coupons would fail the requirement. The team held off paying for an outsourced test that was set to fail.</td></tr>
+              <tr><td>ECU mounting plate (team target: 2.0 mm deflection with the ECU at 3g)</td><td>40</td><td>8 passed. Lightest: a 2-ply spread-tow sandwich on Nomex at 92 g and 0.99 mm, 60% lighter than the best solid laminate (230 g).</td></tr>
+              <tr><td>Carbon monocoque study (side impact, front bulkhead support, main hoop firewall)</td><td>110</td><td>None of the first candidate layups met the rules yet, which shapes the prepreg testing the tub would need.</td></tr>
+              <tr><td>Bonded carbon suspension links</td><td>3 links</td><td>New sizing, hardware and bond-line checks; the bond finite element models are written and waiting to be solved.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>No COLA layup is on the car yet. The team wants its own test machine to verify COLA's predictions first.</p>
+
         <h3>What's next</h3>
-        <p>Simulating the anti-intrusion plate's 3-point bend test showed the design would not meet the requirement, so the composite plate is on hold. Next is more materials testing to give COLA better data, so its bend predictions can be trusted before paying for an outsourced test. After that, the aero wing. COLA is an internal team tool, and I'm not planning to release it publicly.</p>
+        <p>Simulating the anti-intrusion plate's 3-point bend test showed the design would not meet the requirement, so the composite plate is on hold. Next is a materials testing campaign: twill, triaxial, satin and spread-tow laminates at 2, 4, 6, 8 and 10 plies, measured on a planned 50 kN test machine and fed back into COLA so its bend predictions can be trusted before paying for an outsourced test. That data also decides whether a carbon monocoque is worth building, as one possible end result. After that, lightening the aero wings. COLA is an internal team tool, and I'm not planning to release it publicly.</p>
       </section>
     </div>
   </main>

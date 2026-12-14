@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIY prepreg cure oven — John Colacioppo</title>
+  <meta name="description" content="A low-cost, shop-buildable oven for curing prepreg carbon fiber parts for UConn Formula SAE: full SOLIDWORKS model, drawing package and parts list.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../">John Colacioppo</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../#projects">Projects</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="case-head">
+      <a class="back" href="../#projects">All projects</a>
+      <h1>DIY prepreg cure oven</h1>
+      <p class="timeframe">UConn Formula SAE, December 2026 · early development</p>
+      <p class="outcome">A wood-framed, mineral-wool-insulated oven for curing prepreg carbon fiber, designed so the team can build it in its own shop for about half the cost of the steel version in the original brief. The model, drawings and parts list are done; the team is still deciding whether to build it.</p>
+      <ul class="key-results">
+        <li><b>~$1,850</b><span>estimated build cost, about half the $4,136 steel design</span></li>
+        <li><b>135 °C</b><span>maximum temperature, above the 120 °C final cure of the target prepreg</span></li>
+        <li><b>0</b><span>interferences across 83 components in the assembly</span></li>
+      </ul>
+      <dl class="facts">
+        <div><dt>Team</dt><dd>UConn Formula SAE</dd></div>
+        <div><dt>My role</dt><dd>Design direction and requirements</dd></div>
+        <div><dt>Status</dt><dd>Designed; build decision pending</dd></div>
+        <div><dt>Tools</dt><dd>SOLIDWORKS (scripted with AI), Python</dd></div>
+      </dl>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#objective">Objective and constraints</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </div>
+
+    <div class="case-body">
+      <div class="shot-pair">
+        <figure class="shot">
+          <img src="../assets/img/oven/render-full.jpg" alt="Render of the finished oven: an OSB-clad box on casters with a side door and a control box" width="958" height="1052">
+          <figcaption>The finished oven, as modeled.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/oven/render-interior.jpg" alt="Render of the oven's 2x4 frame with the cladding removed, showing the perforated tray, baffle, fan motor and heating elements" width="964" height="1097">
+          <figcaption>Cladding and insulation removed: the 2x4 frame, perforated tray, plenum baffle, fan and bake element.</figcaption>
+        </figure>
+      </div>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>The team is looking at moving from wet layup to prepreg carbon fiber for lighter, more consistent parts. Prepreg has to be cured hot, and a commercial oven is out of the budget. A teammate's brief asked for a 200 °C steel oven; I steered the design toward the kind of cheap wood-and-mineral-wool oven hobbyists build, then checked that it still reaches the temperature our prepreg actually needs.</p>
+      </section>
+
+      <section id="objective">
+        <h2>Objective and constraints</h2>
+        <p>An oven the team can afford and build itself, hot enough for out-of-autoclave prepreg, with a vacuum line for bagged parts.</p>
+        <div class="table-scroll">
+          <table class="data">
+            <thead><tr><th scope="col">Constraint</th><th scope="col">Limit</th></tr></thead>
+            <tbody>
+              <tr><td>Cost</td><td>As low as possible; hardware-store materials where they work</td></tr>
+              <tr><td>Temperature</td><td>At least 120 °C, the final cure of XC110 out-of-autoclave prepreg</td></tr>
+              <tr><td>Size</td><td>Chamber sized in the brief to fit the team's mold</td></tr>
+              <tr><td>Safety</td><td>PID control with an independent over-temperature cutoff and an e-stop</td></tr>
+              <tr><td>Process</td><td>A vacuum line through the wall for bagged parts and a thermocouple port</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="role">
+        <h2>My role</h2>
+        <div class="role-split">
+          <div>
+            <h3>What I did</h3>
+            <ul>
+              <li>Chose the low-cost DIY approach and set the requirements.</li>
+              <li>Directed the design and reviewed the model, renders and drawings.</li>
+              <li>Had the drawing package cleaned up so it could actually be built from.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What others did</h3>
+            <ul>
+              <li>A teammate wrote the original project brief.</li>
+              <li>Claude wrote and ran Python scripts that drive SOLIDWORKS on my PC to build every part, the assemblies and the drawings, plus the parts list.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="process">
+        <h2>Process and technical details</h2>
+        <ol>
+          <li><strong>Reference design.</strong> A full sheet-metal oven to the brief's 200 °C spec (42 parts), priced at about $4,136.</li>
+          <li><strong>DIY redesign.</strong> 37 unique parts in two assemblies, the full oven and an interior view.</li>
+          <li><strong>Scripted model.</strong> A script built every part and placed all 83 components in about 4 minutes, with zero interferences.</li>
+          <li><strong>Scripted drawings.</strong> A second script made 38 drawings (general assembly plus 37 parts) in about 5 minutes, removed duplicate dimensions, and exported one PDF package.</li>
+          <li><strong>Renders.</strong> The full oven and a cut-away interior.</li>
+        </ol>
+
+        <h3>Design decisions</h3>
+        <ul>
+          <li><strong>A wall the wood can survive.</strong> The hobbyist build it's based on puts foam board on the inside, but polyiso foam is only rated to about 121 °C. The wall became, from the inside out: aluminum flashing, 1.5 in rigid mineral wool board, 2x4 framing filled with mineral wool batts, then OSB. That keeps the wood at roughly 70–100 °C with 135 °C inside.</li>
+          <li><strong>135 °C, not 200 °C.</strong> Wood framing can't take the brief's 200 °C. The target prepreg's final cure is 120 °C, so 135 °C covers it with margin.</li>
+          <li><strong>Forced convection.</strong> A fan and plenum baffle move air across the perforated tray for an even temperature.</li>
+          <li><strong>Scripted CAD.</strong> Changing a dimension and re-running rebuilds the model and drawings instead of redrawing them by hand.</li>
+        </ul>
+      </section>
+
+      <section id="gallery" class="gallery">
+        <h2>Gallery</h2>
+        <p class="gallery-note">Select any image to see it full size. Use the arrow keys to move between images.</p>
+        <ul class="gallery-grid">
+          <li><figure><a class="g-item" href="../assets/img/oven/general-assembly.jpg"><img src="../assets/img/oven/thumbs/general-assembly.jpg" alt="General assembly drawing of the oven with views and a parts table" loading="lazy"></a><figcaption>General assembly drawing, the first sheet of the 38-drawing package.</figcaption></figure></li>
+          <li><figure><a class="g-item" href="../assets/img/oven/render-full.jpg"><img src="../assets/img/oven/thumbs/render-full.jpg" alt="Render of the finished oven" loading="lazy"></a><figcaption>Finished oven render.</figcaption></figure></li>
+          <li><figure><a class="g-item" href="../assets/img/oven/render-interior.jpg"><img src="../assets/img/oven/thumbs/render-interior.jpg" alt="Render of the oven frame and interior" loading="lazy"></a><figcaption>Interior render: frame, tray, baffle and heater.</figcaption></figure></li>
+        </ul>
+      </section>
+
+      <section id="results">
+        <h2>Results and impact</h2>
+        <ul>
+          <li><strong>Cost:</strong> about $1,850 to build, or about $2,125 with a 15% contingency, roughly half the $4,136 of the steel version.</li>
+          <li><strong>Complete design package:</strong> 83 components with no interferences, 38 drawings and a parts list, ready if the team decides to build.</li>
+        </ul>
+
+        <h3>Where it stands</h3>
+        <p>The project is in early development. The team still has to decide whether to build it. If it goes ahead, the first step is a test cure with thermocouples to map the temperature across the chamber.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 John Colacioppo</p></div>
+  </footer>
+</body>
+</html>
